@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JLPT Flashcard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:430px;
+}
+
+.header{
+text-align:center;
+margin-bottom:20px;
+}
+
+.title{
+font-size:28px;
+font-weight:700;
+}
+
+.subtitle{
+margin-top:8px;
+color:#94a3b8;
+}
+
+.progress{
+margin-top:10px;
+font-size:14px;
+color:#64748b;
+}
+
+.card{
+background:linear-gradient(
+135deg,
+#1e293b,
+#334155
+);
+height:320px;
+border-radius:28px;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+box-shadow:
+0 10px 30px rgba(0,0,0,.35);
+}
+
+.card:hover{
+transform:translateY(-3px);
+}
+
+.front{
+font-size:64px;
+font-weight:700;
+}
+
+.back{
+line-height:1.8;
+}
+
+.reading{
+font-size:30px;
+font-weight:bold;
+}
+
+.meaning{
+font-size:24px;
+color:#cbd5e1;
+margin-top:15px;
+}
+
+.tap{
+margin-top:15px;
+text-align:center;
+color:#94a3b8;
+font-size:14px;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+button{
+flex:1;
+border:none;
+padding:16px;
+border-radius:16px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+}
+
+.next{
+background:#6366f1;
+color:white;
+}
+
+.shuffle{
+background:#1e293b;
+color:white;
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+font-size:12px;
+color:#64748b;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div class="title">
+📚 JLPT Flashcard
+</div>
+
+<div class="subtitle">
+Belajar Kosakata Jepang
+</div>
+
+<div class="progress" id="progress">
+1 / 5
+</div>
+
+</div>
+
+<div class="card" onclick="flipCard()">
+
+<div id="cardContent" class="front">
+学生
+</div>
+
+</div>
+
+<div class="tap">
+👆 Tap kartu untuk membalik
+</div>
+
+<div class="buttons">
+
+<button class="shuffle" onclick="shuffleCards()">
+🔀 Acak
+</button>
+
+<button class="next" onclick="nextCard()">
+▶ Next
+</button>
+
+</div>
+
+<div class="footer">
+Kraven JLPT App v1
+</div>
+
+</div>
+
+<script>
+
+const flashcards = [
+
+{
+kanji:"学生",
+reading:"がくせい",
+meaning:"Siswa / Pelajar"
+},
+
+{
+kanji:"学校",
+reading:"がっこう",
+meaning:"Sekolah"
+},
+
+{
+kanji:"仕事",
+reading:"しごと",
+meaning:"Pekerjaan"
+},
+
+{
+kanji:"家族",
+reading:"かぞく",
+meaning:"Keluarga"
+},
+
+{
+kanji:"先生",
+reading:"せんせい",
+meaning:"Guru"
+}
+
+];
+
+let current = 0;
+let flipped = false;
+
+function updateProgress(){
+
+document.getElementById("progress").innerText =
+`${current+1} / ${flashcards.length}`;
+
+}
+
+function renderCard(){
+
+document.getElementById("cardContent").className =
+"front";
+
+document.getElementById("cardContent").innerHTML =
+flashcards[current].kanji;
+
+flipped = false;
+
+updateProgress();
+
+}
+
+function flipCard(){
+
+const card = flashcards[current];
+
+if(!flipped){
+
+document.getElementById("cardContent").className =
+"back";
+
+document.getElementById("cardContent").innerHTML =
+`
+<div class="reading">
+${card.reading}
+</div>
+
+<div class="meaning">
+${card.meaning}
+</div>
+`;
+
+flipped = true;
+
+}else{
+
+renderCard();
+
+}
+
+}
+
+function nextCard(){
+
+current++;
+
+if(current >= flashcards.length){
+
+current = 0;
+
+}
+
+renderCard();
+
+}
+
+function shuffleCards(){
+
+flashcards.sort(
+()=>Math.random()-0.5
+);
+
+current = 0;
+
+renderCard();
+
+}
+
+renderCard();
+
+</script>
+
+</body>
+</html>
